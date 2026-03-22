@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blooming White Rose</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Cinzel:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: radial-gradient(ellipse at 50% 30%, #1a2e22 0%, #0d1a13 60%, #080f0a 100%);
+            overflow: hidden;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .scene {
+            position: relative;
+            width: 420px;
+            height: 640px;
+        }
+
+        /* ── STEM ── */
+        .stem {
+            position: absolute;
+            bottom: 200px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px;
+            height: 0;
+            background: linear-gradient(to right, #1e4a2a, #3a7a4a, #1e4a2a);
+            border-radius: 5px;
+            animation: growStem 2s ease-out forwards;
+        }
+
+        /* ── LEAVES ── */
+        .leaf {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .leaf svg { display: block; }
+
+        .leaf.left {
+            left: calc(50% - 8px);
+            bottom: 330px;
+            transform-origin: right center;
+            animation: growLeafLeft 1s ease-out 1.6s forwards;
+        }
+
+        .leaf.right {
+            right: calc(50% - 8px);
+            bottom: 290px;
+            transform-origin: left center;
+            animation: growLeafRight 1s ease-out 1.8s forwards;
+        }
+
+        .leaf.left2 {
+            left: calc(50% - 8px);
+            bottom: 280px;
+            transform-origin: right center;
+            animation: growLeafLeft2 1s ease-out 2s forwards;
+        }
+
+        .leaf.right2 {
+            right: calc(50% - 8px);
+            bottom: 250px;
+            transform-origin: left center;
+            animation: growLeafRight2 1s ease-out 2.1s forwards;
+        }
+
+        /* ── THORNS ── */
+        .thorn {
+            position: absolute;
+            left: 50%;
+            width: 10px;
+            height: 5px;
+            background: #1e4a2a;
+            border-radius: 0 0 100% 0;
+            opacity: 0;
+            animation: fadeInThorn 0.5s ease-out forwards;
+        }
+        .thorn.t1 { bottom: 305px; margin-left: -10px; animation-delay: 1.9s; transform: rotate(-20deg); }
+        .thorn.t2 { bottom: 270px; margin-left: 1px; transform: scaleX(-1) rotate(-20deg); animation-delay: 2.05s; }
+
+        /* ── FLOWER ── */
+        .flower {
+            position: absolute;
+            top: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 260px;
+            height: 260px;
+        }
+
+        /* SEPALS */
+        .sepal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 28px;
+            height: 44px;
+            background: linear-gradient(to top, #2a5e3a, #3d7a52);
+            border-radius: 50% 50% 10% 10% / 60% 60% 20% 20%;
+            transform-origin: 14px 100%;
+            opacity: 0;
+            animation: growSepal 0.6s ease-out 2.2s forwards;
+        }
+        .sepal:nth-child(1) { transform: translate(-14px, -100%) rotate(0deg); animation-delay: 2.2s; }
+        .sepal:nth-child(2) { transform: translate(-14px, -100%) rotate(72deg); animation-delay: 2.28s; }
+        .sepal:nth-child(3) { transform: translate(-14px, -100%) rotate(144deg); animation-delay: 2.36s; }
+        .sepal:nth-child(4) { transform: translate(-14px, -100%) rotate(216deg); animation-delay: 2.44s; }
+        .sepal:nth-child(5) { transform: translate(-14px, -100%) rotate(288deg); animation-delay: 2.52s; }
+
+        /* OUTER PETALS - ring 1 */
+        .petal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            border-radius: 50% 50% 40% 40% / 60% 60% 40% 40%;
+            transform-origin: center bottom;
+            opacity: 0;
+            box-shadow: inset 0 8px 20px rgba(180,190,210,0.3), inset 0 -4px 10px rgba(150,160,185,0.2);
+        }
+
+        /* Ring 1 - large outer petals */
+        .petal.r1 {
+            width: 58px;
+            height: 90px;
+            background: linear-gradient(160deg, #ffffff 0%, #edf0f6 40%, #c8d0de 100%);
+            transform-origin: 29px 100%;
+            animation: growPetalOuter 1.4s cubic-bezier(0.34,1.56,0.64,1) forwards;
+        }
+        .petal.r1:nth-child(6)  { transform: translate(-29px,-100%) rotate(0deg);   animation-delay: 2.6s; }
+        .petal.r1:nth-child(7)  { transform: translate(-29px,-100%) rotate(45deg);  animation-delay: 2.72s; }
+        .petal.r1:nth-child(8)  { transform: translate(-29px,-100%) rotate(90deg);  animation-delay: 2.84s; }
+        .petal.r1:nth-child(9)  { transform: translate(-29px,-100%) rotate(135deg); animation-delay: 2.96s; }
+        .petal.r1:nth-child(10) { transform: translate(-29px,-100%) rotate(180deg); animation-delay: 3.08s; }
+        .petal.r1:nth-child(11) { transform: translate(-29px,-100%) rotate(225deg); animation-delay: 3.2s; }
+        .petal.r1:nth-child(12) { transform: translate(-29px,-100%) rotate(270deg); animation-delay: 3.32s; }
+        .petal.r1:nth-child(13) { transform: translate(-29px,-100%) rotate(315deg); animation-delay: 3.44s; }
+
+        /* Ring 2 - mid petals */
+        .petal.r2 {
+            width: 46px;
+            height: 72px;
+            background: linear-gradient(160deg, #ffffff 0%, #f0f3f8 45%, #cdd5e2 100%);
+            transform-origin: 23px 100%;
+            animation: growPetalMid 1.2s cubic-bezier(0.34,1.56,0.64,1) forwards;
+        }
+        .petal.r2:nth-child(14) { transform: translate(-23px,-100%) rotate(22.5deg);  animation-delay: 3.56s; }
+        .petal.r2:nth-child(15) { transform: translate(-23px,-100%) rotate(67.5deg);  animation-delay: 3.64s; }
+        .petal.r2:nth-child(16) { transform: translate(-23px,-100%) rotate(112.5deg); animation-delay: 3.72s; }
+        .petal.r2:nth-child(17) { transform: translate(-23px,-100%) rotate(157.5deg); animation-delay: 3.80s; }
+        .petal.r2:nth-child(18) { transform: translate(-23px,-100%) rotate(202.5deg); animation-delay: 3.88s; }
+        .petal.r2:nth-child(19) { transform: translate(-23px,-100%) rotate(247.5deg); animation-delay: 3.96s; }
+        .petal.r2:nth-child(20) { transform: translate(-23px,-100%) rotate(292.5deg); animation-delay: 4.04s; }
+        .petal.r2:nth-child(21) { transform: translate(-23px,-100%) rotate(337.5deg); animation-delay: 4.12s; }
+
+        /* Ring 3 - inner petals */
+        .petal.r3 {
+            width: 34px;
+            height: 52px;
+            background: linear-gradient(160deg, #ffffff 0%, #f4f6fa 50%, #d4dce8 100%);
+            transform-origin: 17px 100%;
+            animation: growPetalInner 1s cubic-bezier(0.34,1.56,0.64,1) forwards;
+        }
+        .petal.r3:nth-child(22) { transform: translate(-17px,-100%) rotate(0deg);   animation-delay: 4.24s; }
+        .petal.r3:nth-child(23) { transform: translate(-17px,-100%) rotate(60deg);  animation-delay: 4.32s; }
+        .petal.r3:nth-child(24) { transform: translate(-17px,-100%) rotate(120deg); animation-delay: 4.40s; }
+        .petal.r3:nth-child(25) { transform: translate(-17px,-100%) rotate(180deg); animation-delay: 4.48s; }
+        .petal.r3:nth-child(26) { transform: translate(-17px,-100%) rotate(240deg); animation-delay: 4.56s; }
+        .petal.r3:nth-child(27) { transform: translate(-17px,-100%) rotate(300deg); animation-delay: 4.64s; }
+
+        /* CENTER */
+        .center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 52px;
+            height: 52px;
+            background: radial-gradient(circle at 38% 35%, #f0f4f8, #d0dae8 60%, #b8c6d8);
+            border-radius: 50%;
+            animation: bloomCenter 0.8s cubic-bezier(0.34,1.56,0.64,1) 4.8s forwards;
+            z-index: 10;
+            box-shadow: inset -4px -4px 12px rgba(120,140,180,0.4), inset 2px 2px 8px rgba(255,255,255,0.8);
+        }
+        .center::after {
+            content: '';
+            position: absolute;
+            inset: 8px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 40% 38%, #e8eef6, #c0cede);
+            box-shadow: inset -2px -2px 6px rgba(100,120,160,0.3);
+        }
+
+        /* ── DEWDROPS ── */
+        .dew {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.95), rgba(200,220,240,0.3));
+            border: 0.5px solid rgba(255,255,255,0.6);
+            opacity: 0;
+            animation: dewDrop 0.4s ease-out forwards;
+        }
+        .dew:nth-child(28) { width:6px; height:6px; top:38%; left:18%; animation-delay:5.0s; }
+        .dew:nth-child(29) { width:4px; height:4px; top:30%; left:30%; animation-delay:5.1s; }
+        .dew:nth-child(30) { width:5px; height:5px; top:35%; right:20%; animation-delay:5.15s; }
+        .dew:nth-child(31) { width:3px; height:3px; top:28%; right:32%; animation-delay:5.2s; }
+        .dew:nth-child(32) { width:4px; height:4px; top:55%; left:22%; animation-delay:5.25s; }
+        .dew:nth-child(33) { width:3px; height:3px; top:60%; right:25%; animation-delay:5.3s; }
+        .dew:nth-child(34) { width:5px; height:5px; top:20%; left:44%; animation-delay:5.35s; }
+
+        /* ── ENVELOPE ── */
+        .envelope-scene {
+            position: absolute;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 200px;
+            perspective: 1000px;
+            opacity: 0;
+            animation: fadeInEnvelope 1s ease 5.6s forwards;
+        }
+
+        .envelope {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+        }
+
+        .envelope-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #faf9f6 0%, #eeece4 100%);
+            border: 1.5px solid #d8d4c8;
+            box-shadow: 0 12px 36px rgba(0,0,0,0.5), 0 2px 8px rgba(0,0,0,0.3);
+            border-radius: 3px;
+            z-index: 1;
+        }
+
+        .envelope-fold-left {
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 0; height: 0;
+            border-left: 150px solid #e8e4d8;
+            border-top: 100px solid transparent;
+            z-index: 2;
+        }
+        .envelope-fold-right {
+            position: absolute;
+            bottom: 0; right: 0;
+            width: 0; height: 0;
+            border-right: 150px solid #dedad0;
+            border-top: 100px solid transparent;
+            z-index: 2;
+        }
+
+        .envelope-front {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #faf9f6 0%, #eeece4 100%);
+            border: 1.5px solid #d8d4c8;
+            z-index: 4;
+            pointer-events: none;
+            border-radius: 3px;
+        }
+
+        .flap {
+            position: absolute;
+            top: 0; left: 0;
+            width: 0; height: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 100px solid #e4e0d4;
+            transform-origin: top center;
+            z-index: 7;
+            cursor: pointer;
+            filter: drop-shadow(0 4px 12px rgba(0,0,0,0.25));
+            transition: transform 1s ease;
+        }
+        .flap::before {
+            content: '';
+            position: absolute;
+            top: -100px; left: -150px;
+            width: 300px; height: 100px;
+            border: 1.5px solid #d0ccbc;
+            border-bottom: none;
+        }
+
+        .envelope.open .flap { transform: rotateX(-180deg); }
+
+        /* wax seal */
+        .wax-seal {
+            position: absolute;
+            top: 88px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 36px;
+            height: 36px;
+            background: radial-gradient(circle at 38% 35%, #c0a8b0, #8a6070);
+            border-radius: 50%;
+            z-index: 8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+            font-size: 14px;
+            color: rgba(255,255,255,0.85);
+            font-family: 'Cinzel', serif;
+            letter-spacing: -1px;
+        }
+        .wax-seal::after {
+            content: '';
+            position: absolute;
+            inset: 4px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.25);
+        }
+
+        .stamp {
+            position: absolute;
+            top: 18px;
+            right: 22px;
+            width: 46px;
+            height: 46px;
+            background: white;
+            border: 1.5px solid #d8d4c8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 8;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        .stamp-rose {
+            position: relative;
+            width: 34px;
+            height: 34px;
+        }
+        .stamp-petal {
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 9px;
+            height: 14px;
+            background: linear-gradient(to bottom, #e8ecf2, #c0c8d8);
+            border-radius: 50% 50% 40% 40% / 60% 60% 40% 40%;
+            transform-origin: 4.5px 100%;
+        }
+        .stamp-petal:nth-child(1) { transform: translate(-4.5px,-100%) rotate(0deg); }
+        .stamp-petal:nth-child(2) { transform: translate(-4.5px,-100%) rotate(45deg); }
+        .stamp-petal:nth-child(3) { transform: translate(-4.5px,-100%) rotate(90deg); }
+        .stamp-petal:nth-child(4) { transform: translate(-4.5px,-100%) rotate(135deg); }
+        .stamp-petal:nth-child(5) { transform: translate(-4.5px,-100%) rotate(180deg); }
+        .stamp-petal:nth-child(6) { transform: translate(-4.5px,-100%) rotate(225deg); }
+        .stamp-petal:nth-child(7) { transform: translate(-4.5px,-100%) rotate(270deg); }
+        .stamp-petal:nth-child(8) { transform: translate(-4.5px,-100%) rotate(315deg); }
+        .stamp-center {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%,-50%);
+            width: 10px; height: 10px;
+            background: radial-gradient(circle, #e0e6f0, #c0cade);
+            border-radius: 50%;
+        }
+
+        .address {
+            position: absolute;
+            top: 80px;
+            left: 28px;
+            font-size: 11px;
+            color: #555;
+            line-height: 1.7;
+            z-index: 5;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+        }
+
+        /* ── LETTER ── */
+        .paper-edge {
+            position: absolute;
+            bottom: 0; left: 50%;
+            transform: translateX(-50%);
+            width: 240px; height: 0;
+            background: #fefefe;
+            border: 1px solid #e0ddd6;
+            border-bottom: none;
+            z-index: 2;
+            transition: all 1s ease 0.5s;
+        }
+        .envelope.open .paper-edge { height: 30px; }
+
+        .letter {
+            position: absolute;
+            bottom: 0; left: 50%;
+            transform: translateX(-50%);
+            width: 256px; height: 0;
+            background: #fefefe;
+            border: 1px solid #e0ddd6;
+            box-shadow: 0 6px 24px rgba(0,0,0,0.3);
+            padding: 0 20px;
+            z-index: 3;
+            overflow: hidden;
+            transition: all 1s ease 0.8s;
+        }
+        .envelope.open .letter {
+            height: 185px;
+            padding: 22px 22px 18px;
+        }
+
+        .letter-content {
+            font-size: 11.5px;
+            color: #3a3530;
+            line-height: 1.75;
+            opacity: 0;
+            transition: opacity 0.6s ease 1.6s;
+            font-family: 'Cormorant Garamond', serif;
+        }
+        .envelope.open .letter-content { opacity: 1; }
+
+        .letter-content h2 {
+            margin: 0 0 9px 0;
+            color: #6a5060;
+            font-size: 14px;
+            font-weight: 400;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 0.03em;
+        }
+        .letter-content p { margin: 0 0 8px 0; }
+        .signature {
+            margin-top: 10px;
+            font-style: italic;
+            text-align: right;
+            font-size: 10.5px;
+            color: #6a5060;
+        }
+
+        /* ── BANNER ── */
+        .paper-banner {
+            position: absolute;
+            top: 42px;
+            left: 50%;
+            transform: translateX(-50%) scale(0);
+            width: 330px;
+            background: linear-gradient(135deg, #faf9f6 0%, #edeae0 100%);
+            padding: 14px 28px;
+            box-shadow: 0 6px 24px rgba(0,0,0,0.45);
+            border: 1.5px solid #d8d4c8;
+            text-align: center;
+            font-family: 'Cinzel', serif;
+            font-size: 16px;
+            font-weight: 500;
+            color: #3a2e38;
+            letter-spacing: 0.04em;
+            opacity: 0;
+            z-index: 20;
+            transition: all 0.8s cubic-bezier(0.34,1.56,0.64,1);
+        }
+        .paper-banner::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -20px;
+            width: 0; height: 0;
+            border-width: 23px 20px 23px 0;
+            border-style: solid;
+            border-color: transparent #edeae0 transparent transparent;
+        }
+        .paper-banner::after {
+            content: '';
+            position: absolute;
+            top: 0; right: -20px;
+            width: 0; height: 0;
+            border-width: 23px 0 23px 20px;
+            border-style: solid;
+            border-color: transparent transparent transparent #edeae0;
+        }
+        .paper-banner.show {
+            transform: translateX(-50%) scale(1);
+            opacity: 1;
+        }
+
+        .envelope-instructions {
+            position: absolute;
+            bottom: -24px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(200,210,200,0.6);
+            font-size: 10.5px;
+            opacity: 0;
+            animation: fadeInText 1s ease 6.8s forwards;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            white-space: nowrap;
+            letter-spacing: 0.05em;
+        }
+
+        /* ── BUTTON ── */
+        .button-container {
+            position: absolute;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        button {
+            padding: 12px 28px;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            background: transparent;
+            color: rgba(200,215,205,0.75);
+            border: 1px solid rgba(150,180,160,0.35);
+            border-radius: 2px;
+            cursor: pointer;
+            font-family: 'Cinzel', serif;
+            transition: all 0.3s;
+        }
+        button:hover {
+            color: rgba(220,235,225,0.95);
+            border-color: rgba(180,210,190,0.6);
+            background: rgba(255,255,255,0.04);
+        }
+
+        /* ── KEYFRAMES ── */
+        @keyframes growStem { to { height: 290px; } }
+
+        @keyframes growLeafLeft {
+            0%   { opacity: 0; transform: scaleX(0) rotate(0deg); }
+            100% { opacity: 1; transform: scaleX(1) rotate(-40deg); }
+        }
+        @keyframes growLeafRight {
+            0%   { opacity: 0; transform: scaleX(0) rotate(0deg); }
+            100% { opacity: 1; transform: scaleX(1) rotate(40deg); }
+        }
+        @keyframes growLeafLeft2 {
+            0%   { opacity: 0; transform: scaleX(0) rotate(0deg); }
+            100% { opacity: 1; transform: scaleX(1) rotate(-35deg); }
+        }
+        @keyframes growLeafRight2 {
+            0%   { opacity: 0; transform: scaleX(0) rotate(0deg); }
+            100% { opacity: 1; transform: scaleX(1) rotate(35deg); }
+        }
+        @keyframes growSepal {
+            0%   { opacity: 0; transform: translate(-14px,-100%) rotate(var(--r,0deg)) scaleY(0); }
+            100% { opacity: 1; transform: translate(-14px,-100%) rotate(var(--r,0deg)) scaleY(1); }
+        }
+        @keyframes fadeInThorn { to { opacity: 1; } }
+        @keyframes growPetalOuter {
+            0%   { height: 0; opacity: 0; }
+            70%  { opacity: 1; }
+            100% { height: 90px; opacity: 1; }
+        }
+        @keyframes growPetalMid {
+            0%   { height: 0; opacity: 0; }
+            70%  { opacity: 1; }
+            100% { height: 72px; opacity: 1; }
+        }
+        @keyframes growPetalInner {
+            0%   { height: 0; opacity: 0; }
+            70%  { opacity: 1; }
+            100% { height: 52px; opacity: 1; }
+        }
+        @keyframes bloomCenter {
+            0%   { transform: translate(-50%,-50%) scale(0); }
+            65%  { transform: translate(-50%,-50%) scale(1.12); }
+            100% { transform: translate(-50%,-50%) scale(1); }
+        }
+        @keyframes dewDrop { to { opacity: 1; } }
+        @keyframes fadeInEnvelope {
+            from { opacity: 0; transform: translateX(-50%) translateY(12px); }
+            to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+        }
+        @keyframes fadeInText { to { opacity: 1; } }
+    </style>
+</head>
+<body>
+<div class="scene" id="scene">
+
+    <!-- stem -->
+    <div class="stem"></div>
+
+    <!-- thorns -->
+    <div class="thorn t1"></div>
+    <div class="thorn t2"></div>
+
+    <!-- leaves (SVG paths for natural shape) -->
+    <div class="leaf left">
+        <svg width="72" height="36" viewBox="0 0 72 36">
+            <path d="M72,18 Q48,0 0,8 Q20,18 0,28 Q48,36 72,18 Z" fill="url(#lg1)"/>
+            <path d="M72,18 Q40,18 4,18" stroke="#1e4a28" stroke-width="0.8" fill="none"/>
+            <defs>
+                <linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#1e4a28"/>
+                    <stop offset="100%" stop-color="#3a7a4a"/>
+                </linearGradient>
+            </defs>
+        </svg>
+    </div>
+
+    <div class="leaf right">
+        <svg width="72" height="36" viewBox="0 0 72 36">
+            <path d="M0,18 Q24,0 72,8 Q52,18 72,28 Q24,36 0,18 Z" fill="url(#lg2)"/>
+            <path d="M0,18 Q32,18 68,18" stroke="#1e4a28" stroke-width="0.8" fill="none"/>
+            <defs>
+                <linearGradient id="lg2" x1="100%" y1="0%" x2="0%" y2="0%">
+                    <stop offset="0%" stop-color="#1e4a28"/>
+                    <stop offset="100%" stop-color="#3a7a4a"/>
+                </linearGradient>
+            </defs>
+        </svg>
+    </div>
+
+    <div class="leaf left2">
+        <svg width="60" height="28" viewBox="0 0 60 28">
+            <path d="M60,14 Q40,0 0,6 Q16,14 0,22 Q40,28 60,14 Z" fill="url(#lg3)"/>
+            <path d="M60,14 Q32,14 4,14" stroke="#1e4a28" stroke-width="0.7" fill="none"/>
+            <defs>
+                <linearGradient id="lg3" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#1e4a28"/>
+                    <stop offset="100%" stop-color="#3d7a52"/>
+                </linearGradient>
+            </defs>
+        </svg>
+    </div>
+
+    <div class="leaf right2">
+        <svg width="60" height="28" viewBox="0 0 60 28">
+            <path d="M0,14 Q20,0 60,6 Q44,14 60,22 Q20,28 0,14 Z" fill="url(#lg4)"/>
+            <path d="M0,14 Q28,14 56,14" stroke="#1e4a28" stroke-width="0.7" fill="none"/>
+            <defs>
+                <linearGradient id="lg4" x1="100%" y1="0%" x2="0%" y2="0%">
+                    <stop offset="0%" stop-color="#1e4a28"/>
+                    <stop offset="100%" stop-color="#3d7a52"/>
+                </linearGradient>
+            </defs>
+        </svg>
+    </div>
+
+    <!-- flower -->
+    <div class="flower">
+        <!-- sepals -->
+        <div class="sepal"></div>
+        <div class="sepal" style="transform:translate(-14px,-100%) rotate(72deg)"></div>
+        <div class="sepal" style="transform:translate(-14px,-100%) rotate(144deg)"></div>
+        <div class="sepal" style="transform:translate(-14px,-100%) rotate(216deg)"></div>
+        <div class="sepal" style="transform:translate(-14px,-100%) rotate(288deg)"></div>
+
+        <!-- ring 1 outer petals -->
+        <div class="petal r1"></div>
+        <div class="petal r1"></div>
+        <div class="petal r1"></div>
+        <div class="petal r1"></div>
+        <div class="petal r1"></div>
+        <div class="petal r1"></div>
+        <div class="petal r1"></div>
+        <div class="petal r1"></div>
+
+        <!-- ring 2 mid petals -->
+        <div class="petal r2"></div>
+        <div class="petal r2"></div>
+        <div class="petal r2"></div>
+        <div class="petal r2"></div>
+        <div class="petal r2"></div>
+        <div class="petal r2"></div>
+        <div class="petal r2"></div>
+        <div class="petal r2"></div>
+
+        <!-- ring 3 inner petals -->
+        <div class="petal r3"></div>
+        <div class="petal r3"></div>
+        <div class="petal r3"></div>
+        <div class="petal r3"></div>
+        <div class="petal r3"></div>
+        <div class="petal r3"></div>
+
+        <!-- dewdrops -->
+        <div class="dew"></div>
+        <div class="dew"></div>
+        <div class="dew"></div>
+        <div class="dew"></div>
+        <div class="dew"></div>
+        <div class="dew"></div>
+        <div class="dew"></div>
+
+        <!-- center -->
+        <div class="center"></div>
+    </div>
+
+    <!-- envelope -->
+    <div class="envelope-scene">
+        <div class="envelope" id="envelope">
+            <div class="envelope-back"></div>
+            <div class="envelope-fold-left"></div>
+            <div class="envelope-fold-right"></div>
+
+            <div class="paper-edge"></div>
+
+            <div class="letter">
+                <div class="letter-content">
+                    <h2>Dear Ali,</h2>
+                    <p>Like a white rose blooming at dawn, I wanted to reach out and bring a quiet beauty to your day.</p>
+                    <p>May every moment be filled with gentle grace and soft light, as pure as petals touched by morning dew.</p>
+                    <div class="signature">
+                        With all my heart,<br>
+                        Aki
+                    </div>
+                </div>
+            </div>
+
+            <div class="envelope-front"></div>
+            <div class="flap" onclick="openEnvelope()"></div>
+
+            <div class="wax-seal">✿</div>
+
+            <div class="stamp">
+                <div class="stamp-rose">
+                    <div class="stamp-petal"></div>
+                    <div class="stamp-petal"></div>
+                    <div class="stamp-petal"></div>
+                    <div class="stamp-petal"></div>
+                    <div class="stamp-petal"></div>
+                    <div class="stamp-petal"></div>
+                    <div class="stamp-petal"></div>
+                    <div class="stamp-petal"></div>
+                    <div class="stamp-center"></div>
+                </div>
+            </div>
+
+            <div class="address">
+                To: Ali<br>
+                My Bebiiii<br>
+                Wo Ai Ni — Aki
+            </div>
+        </div>
+        <div class="envelope-instructions">Click the envelope flap to open</div>
+    </div>
+
+    <div class="paper-banner" id="banner">Can you be my valentine's date?</div>
+</div>
+
+<div class="button-container">
+    <button onclick="replay()">✿ &nbsp;Replay</button>
+</div>
+
+<script>
+    function openEnvelope() {
+        document.getElementById('envelope').classList.add('open');
+        setTimeout(() => document.getElementById('banner').classList.add('show'), 600);
+    }
+    function replay() {
+        const scene = document.getElementById('scene');
+        const clone = scene.cloneNode(true);
+        scene.parentNode.replaceChild(clone, scene);
+    }
+</script>
+</body>
+</html>
